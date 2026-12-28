@@ -1,0 +1,52 @@
+[
+  {
+    "@type": "NGO",
+    "@id": "https://servetoimpact.org/#organization",
+    "name": "Serve to Impact",
+    "legalName": "Serve to Impact, Inc.",
+    "url": "https://servetoimpact.org/",
+    "logo": { "@type": "ImageObject", "url": "https://servetoimpact.org/logo.png", "width": 512, "height": 512 },
+    "image": "https://servetoimpact.org/share.jpg",
+    "description": "Haitian-founded nonprofit that helps children and young people in Haiti go to school, learn a trade and play football.",
+    "taxID": "83-2690705",
+    "nonprofitStatus": "https://schema.org/Nonprofit501c3",
+    "email": "admin@servetoimpact.org",
+    "telephone": "+1-754-300-7026",
+    "contactPoint": { "@type": "ContactPoint", "contactType": "Donor and sponsor questions", "email": "admin@servetoimpact.org", "telephone": "+1-754-300-7026" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Fort Lauderdale", "addressRegion": "FL", "addressCountry": "US" },
+    "areaServed": { "@type": "Country", "name": "Haiti" },
+    "knowsAbout": ["Vocational training in Haiti", "Child sponsorship in Haiti", "Community projects in Haiti"],
+    "founder": [{ "@id": "https://servetoimpact.org/#pierre-camy-destine" }, { "@id": "https://servetoimpact.org/#saint-pierre-destine" }],
+    "member": [{ "@type": "Person", "name": "Joel Lamour" }, { "@type": "Person", "name": "Jose-Kafni Destine" }, { "@type": "Person", "name": "Salvant LeGrand" }, { "@type": "Person", "name": "Francois Philippe" }],
+    "subjectOf": { "@type": "Report", "name": "Serve to Impact 2024 annual report", "url": "https://servetoimpact.org/s/2024-Annual-Report.pdf" },
+    "sameAs": ["https://www.instagram.com/servetoimpact/", "https://www.facebook.com/servetoimpact"]
+  },
+  {
+    "@type": "Person",
+    "@id": "https://servetoimpact.org/#pierre-camy-destine",
+    "name": "Pierre-Camy Destine",
+    "jobTitle": "Co-founder",
+    "worksFor": { "@id": "https://servetoimpact.org/#organization" },
+    "url": "https://servetoimpact.org/who-we-are",
+    "image": "https://servetoimpact.org/photos/pierre-camy-destine.webp",
+    "description": "Left Haiti after the 2010 earthquake and returned in 2018 to start the work. Economics graduate of Florida Atlantic University, 2021.",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Florida Atlantic University" }
+  },
+  {
+    "@type": "Person",
+    "@id": "https://servetoimpact.org/#saint-pierre-destine",
+    "name": "Saint-Pierre Destine",
+    "jobTitle": "Co-founder",
+    "worksFor": { "@id": "https://servetoimpact.org/#organization" },
+    "url": "https://servetoimpact.org/who-we-are",
+    "description": "About 40 years in ministry and 20 years working with NGOs. Has planted seven churches in Haiti and Brazil."
+  },
+  {
+    "@type": "WebSite",
+    "@id": "https://servetoimpact.org/#website",
+    "url": "https://servetoimpact.org/",
+    "name": "Serve to Impact",
+    "inLanguage": "en",
+    "publisher": { "@id": "https://servetoimpact.org/#organization" }
+  }
+]
