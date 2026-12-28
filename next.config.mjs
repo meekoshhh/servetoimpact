@@ -1,4 +1,4 @@
-export default {
+const config = {
   poweredByHeader: false,
   experimental: { globalNotFound: true }, // keeps the 404 page out of every other page's download
   images: { deviceSizes: [640, 960, 1536], imageSizes: [256, 384], minimumCacheTTL: 31536000 },
@@ -28,3 +28,9 @@ export default {
       { source: '/s/Annual_Report_2021.pdf', destination: 'https://static1.squarespace.com/static/5e5f16c3b148f7068c62e88e/t/61fe51ef4685ed55fc2c80a6/1644057102789/Annual_Report_2021.pdf', permanent: false },
   ],
 };
+
+// Cloudflare gets plain files (`npm run build:cf`). No server there, so scripts/cloudflare.mjs makes the picture copies, redirects and headers.
+const { headers, redirects, ...shared } = config;
+export default process.env.STATIC_EXPORT
+  ? { ...shared, output: 'export', images: { ...shared.images, loader: 'custom', loaderFile: './lib/imageLoader.js' } }
+  : config;
