@@ -1,0 +1,45 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(img|photos)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=31536000" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ],
+  "redirects": [
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/home-1", "destination": "/", "permanent": true },
+    { "source": "/who-we-are1", "destination": "/who-we-are", "permanent": true },
+    { "source": "/our-belief11", "destination": "/beliefs", "permanent": true },
+    { "source": "/our-strategy1", "destination": "/strategy", "permanent": true },
+    { "source": "/our-mision11", "destination": "/mission", "permanent": true },
+    { "source": "/covid-19-handwashing-site1", "destination": "/covid-19-response", "permanent": true },
+    { "source": "/get-involved1", "destination": "/get-involved", "permanent": true },
+    { "source": "/next-gen-project", "destination": "/next-gen-projects", "permanent": true },
+    { "source": "/sponsorship-program", "destination": "/sponsorship", "permanent": true },
+    { "source": "/our-community-projects", "destination": "/community-projects", "permanent": true },
+    { "source": "/roof-in-mirebalais", "destination": "/community-projects", "permanent": true },
+    { "source": "/community-projects-", "destination": "/community-projects", "permanent": true },
+    { "source": "/community-projects-/next-gen-project", "destination": "/next-gen-projects", "permanent": true },
+    { "source": "/community-projects-/sponsorship-program", "destination": "/sponsorship", "permanent": true },
+    { "source": "/community-projects-/our-community-projects", "destination": "/community-projects", "permanent": true },
+    { "source": "/s/2024-Annual-Report.pdf", "destination": "https://static1.squarespace.com/static/5e5f16c3b148f7068c62e88e/t/69235d58815efb4af0dc6b80/1763925336431/2024+Annual+Report.pdf", "permanent": false },
+    { "source": "/s/Annual_Report_2021.pdf", "destination": "https://static1.squarespace.com/static/5e5f16c3b148f7068c62e88e/t/61fe51ef4685ed55fc2c80a6/1644057102789/Annual_Report_2021.pdf", "permanent": false }
+  ]
+}

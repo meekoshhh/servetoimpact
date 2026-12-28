@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serve to Impact: look what Haiti's children can do</title>
+  <meta name="description" content="Children and young people in Haiti are going to school, learning to sew and playing football with Serve to Impact. See what they are doing and help the next child start.">
+  <meta property="og:title" content="Look what Haiti's children can do">
+  <meta name="theme-color" content="#1b3f73">
+  <link rel="icon" href="/logo.webp">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#donate">Skip to donate</a>
+
+  <header class="bar">
+    <a class="brand" href="#top" data-go="journey:0"><img src="/logo.webp" alt="" width="29" height="32">Serve to Impact</a>
+    <nav aria-label="Main">
+      <a href="#school" data-go="journey:0.6">School</a>
+      <a href="#sewing" data-go="journey:0.9">Sewing</a>
+      <a href="#football" data-go="play:0.24">Football</a>
+      <a class="button small" href="#donate">Donate</a>
+    </nav>
+  </header>
+
+  <canvas id="flag" aria-hidden="true"></canvas>
+  <canvas id="film" aria-hidden="true"></canvas>
+
+  <main id="top">
+    <section id="journey" class="film">
+      <div class="view">
+        <div class="hero">
+          <h1>Look what Haiti’s children can do.</h1>
+          <p>With your help they go to school, learn to sew and play football.</p>
+        </div>
+
+        <div class="chapter side" data-chapter="flag">
+          <h2>Haiti’s first flag was sewn by hand.</h2>
+          <p>Tradition says Catherine Flon stitched the blue to the red in 1803.</p>
+        </div>
+
+        <div class="chapter side" id="school" data-chapter="school">
+          <h2>They can go to school now.</h2>
+          <p>A professor volunteers to teach them. Sponsors make sure each child is enrolled, fed and given medical care.</p>
+          <a class="button" href="https://servetoimpact.org/sponsorship">Sponsor a child</a>
+        </div>
+
+        <div class="chapter side" id="sewing" data-chapter="sewing">
+          <h2>They are learning to sew.</h2>
+          <p>It is work they can earn from while they keep studying.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="line">
+      <div class="view"><p>116 young people are learning to sew in four Haitian communities.</p></div>
+    </section>
+
+    <section id="projects" aria-label="Sewing projects">
+      <ul class="places"></ul>
+    </section>
+
+    <section id="play" class="film">
+      <div class="view">
+        <div class="chapter side" id="football" data-chapter="club">
+          <h2>They have a football club.</h2>
+          <p>Haitian Creole calls it foutbòl. In Lilavois, 42 boys play for the Football Club of Cesselesse.</p>
+        </div>
+        <div class="chapter side" data-chapter="team">
+          <h2>The club is a safe place.</h2>
+          <p>Gang violence surrounds the area. Training gives the boys somewhere to be.</p>
+        </div>
+        <div class="chapter side" data-chapter="kit">
+          <h2>They have their own kit.</h2>
+          <p>In August 2026, donations bought the club’s official jerseys and footballs.</p>
+        </div>
+        <div class="chapter give" id="give" data-chapter="give">
+          <h2>Help the next child start.</h2>
+          <div>
+            <p class="actions">
+              <a class="button" href="#donate">Donate</a>
+              <a class="button plain" href="https://servetoimpact.org/sponsorship">Sponsor a child</a>
+            </p>
+            <p>Serve to Impact is a registered 501(c)(3). Your gift is tax-deductible.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate" tabindex="-1" aria-labelledby="donate-title">
+      <div>
+        <h2 id="donate-title">Make a donation</h2>
+        <p>Give once or every month. You’ll get a tax receipt.</p>
+        <p><a href="https://www.zeffy.com/donation-form/donate-to-make-a-difference-11954">Open the form on Zeffy</a></p>
+      </div>
+      <iframe title="Donation form, powered by Zeffy" src="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-11954" loading="lazy" allow="payment"></iframe>
+    </section>
+  </main>
+
+  <footer>
+    <p>Equipping generational agents of change in their communities.</p>
+    <ul>
+      <li><a href="mailto:admin@servetoimpact.org">admin@servetoimpact.org</a></li>
+      <li><a href="tel:+17543007026">(754) 300-7026</a></li>
+      <li><a href="https://www.instagram.com/servetoimpact/">Instagram</a></li>
+      <li><a href="http://www.facebook.com/servetoimpact">Facebook</a></li>
+      <li><a href="https://servetoimpact.org/s/2024-Annual-Report.pdf">2024 annual report</a></li>
+    </ul>
+  </footer>
+</body>
+</html>
