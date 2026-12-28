@@ -4,7 +4,7 @@
   "compatibility_date": "2026-12-01",
   "build": { "command": "npm run build:cf" },
   "main": "worker.js",
-  "preview_urls": false, // old-style version links never expire, so they stay off
+  "preview_urls": true, // false would also switch off the 48-hour preview links
   "previews": {},
   "assets": {
     "directory": "./out",
