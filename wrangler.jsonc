@@ -5,7 +5,7 @@
   "build": { "command": "npm run build:cf" },
   "main": "worker.js",
   "preview_urls": true,
-  "vars": { "EXPIRES_AT": "2026-12-30T17:27:09Z" },
+  "previews": { "vars": { "EXPIRES_AT": "2026-12-30T17:27:09Z" } },
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
