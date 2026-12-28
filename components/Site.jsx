@@ -1,4 +1,3 @@
-import { pageOf } from '@/lib/site';
 import { schemaOf } from '@/lib/schema';
 import Footer from './Footer';
 import Header from './Header';
@@ -19,7 +18,7 @@ export default function Site({ slug, tone, faq, children }) {
       <Header slug={slug} />
       <div className="scrim" aria-hidden="true" />
       <main id={home ? 'top' : 'main'} tabIndex={home ? undefined : -1}>{children}</main>
-      <Footer updated={known ? pageOf(slug).updated : undefined} />
+      <Footer />
       <Motion />
     </div>
   );

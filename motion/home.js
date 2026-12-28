@@ -6,27 +6,28 @@ export function home({ lenis, signal, opened }) {
   const orbit = { spread: 0, lift: 0 }; // the posters that pass behind the sculpture
   // 1. sculpture -> card -> turning box -> classroom, on a 0-100 scale
   const box = $('.box'), CARD = 0.54;
-  const card = () => { const w = box.offsetWidth * CARD, h = box.offsetHeight * CARD; return { w, h, x: (innerWidth - w) / 2, y: (innerHeight - h) / 2 }; };
+  const aside = () => (innerWidth > 800 ? innerWidth * 0.22 : 0); // the card sits right of centre, leaving the sentence its own space
+  const drop = () => (innerWidth > 800 ? 0 : innerHeight * 0.12); // on a phone it sits below the sentence instead
+  const card = () => { const w = box.offsetWidth * CARD, h = box.offsetHeight * CARD; return { w, h, x: (innerWidth - w) / 2 + aside(), y: (innerHeight - h) / 2 + drop() }; };
   const heading = split('.desks h2');
   gsap.set([heading, '.fact span > span', '.fact b > span'], { yPercent: 115 });
   gsap.set('.mission, .desks p', { opacity: 0 });
-  gsap.set('.sentence', { x: innerWidth });
   const t = scrub('#turn');
   t.to('h1, .badge, .sponsor, .blurb', { y: () => -innerHeight, duration: 11 }, 0)
     .to(orbit, { lift: 1, duration: 11 }, 0)
     .to('.orbit', { autoAlpha: 0, duration: 1 }, 10)
-    .fromTo('.holder', { scale: 1, y: 0, x: () => innerWidth * (innerWidth > 800 ? 0.04 : 0) }, { scale: CARD, x: 0, y: () => -card().y, duration: 12, ease: 'power1.inOut' }, 0)
+    .fromTo('.holder', { scale: 1, y: 0, x: () => innerWidth * (innerWidth > 800 ? 0.04 : 0) }, { scale: CARD, x: aside, y: () => { const c = card(); return c.y + c.h - innerHeight; }, duration: 12, ease: 'power1.inOut' }, 0)
     .fromTo('.face .bust', { scale: 1 }, { scale: 0.86, duration: 12, ease: 'power1.inOut' }, 0)
     .fromTo('.face .bg', { opacity: 0 }, { opacity: 1, duration: 5 }, 3)
     .set('.face:not(.sun)', { visibility: 'visible' }, 19.5)
     .fromTo('.face.sun', { borderRadius: 0 }, { borderRadius: () => box.offsetWidth * 0.022, duration: 1 }, 2)
-    .fromTo('.sentence', { x: () => innerWidth }, { x: () => innerWidth * 0.62 - $('.sentence').offsetWidth, duration: 64 }, 5)
-    .to('.sentence', { opacity: 0.2, duration: 5 }, 62);
+    .fromTo('.sentence', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 7, ease: 'power2.out' }, 9)
+    .to('.sentence', { autoAlpha: 0, duration: 5 }, 62);
   $$('.face .fact').forEach((f, i) => t.fromTo(f.querySelectorAll('span > span, b > span'), { yPercent: 115 }, { yPercent: 0, duration: 3, stagger: 0.8, ease: 'power2.out' }, 11 + i * 16));
   [20, 36, 52].forEach((at, i) => t.to(box, { rotationY: -90 * (i + 1), duration: 10, ease: 'power1.inOut' }, at));
   t.fromTo('.mission', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 4 }, 58)
     .fromTo('.desks', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 68)
-    .fromTo('.desks', { clipPath: () => { const c = card(); return `inset(${c.y}px ${c.x}px ${c.y}px ${c.x}px round 14px)`; } }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 8, ease: 'power1.inOut' }, 69)
+    .fromTo('.desks', { clipPath: () => { const c = card(); return `inset(${c.y}px ${innerWidth - c.x - c.w}px ${innerHeight - c.y - c.h}px ${c.x}px round 14px)`; } }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 8, ease: 'power1.inOut' }, 69)
     .fromTo('.room', { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 11 }, 74)
     .fromTo('.over', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 4 }, 82)
     .fromTo(heading, { yPercent: 115 }, { yPercent: 0, duration: 4, stagger: 0.6, ease: 'power2.out' }, 80)

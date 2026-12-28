@@ -70,8 +70,9 @@ h1, h2, .steps h3 { text-wrap: balance; }
 .cover .blue .pill, .cover .red .pill { background: #fff; }
 .cover .sun .pill { background: var(--ink); color: #fff; }
 .thing { display: block; width: min(100%, 34rem); height: auto; margin: 2rem auto; }
-.motion .cover { height: 380svh; }
+.motion .cover { height: 210svh; }
 .motion .cover .stage { position: sticky; top: 0; height: 100svh; padding: 0; }
+.motion :is(.cover, #turn, .spin) .sentence { left: var(--gut); translate: 0 -50%; width: 42vw; margin: 0; white-space: normal; text-wrap: balance; line-height: 1.04; font-size: clamp(2.6rem, min(5.2vw, 10svh), 6rem); }
 .motion .cover h1 { position: absolute; z-index: 4; left: var(--gut); top: clamp(5.4rem, 13svh, 9rem); max-width: 9.2em; text-wrap: initial; }
 .motion .cover .blurb { max-width: 17.5rem; }
 .object { position: relative; }
@@ -97,6 +98,7 @@ html:not(.motion) .spin :is(.bust, .flame) { display: none; }
 html:not(.motion) .spin .fact b { font-size: 3rem; }
 .motion .spin { height: 520svh; }
 .motion .spin .stage { position: sticky; top: 0; height: 100svh; padding: 0; }
+@media (min-width: 801px) { .motion .spin .holder { left: 72%; } }
 .motion .spin .holder { bottom: auto; top: 50%; margin-top: calc(var(--f) * -0.66); }
 .motion .spin .face { visibility: visible; border-radius: 14px; }
 .motion .spin .bust { transform: scale(0.86); }
@@ -214,6 +216,8 @@ footer { grid-template-columns: 1fr repeat(3, auto); column-gap: clamp(1.6rem, 5
   .motion .blurb { max-width: 12.5rem; }
   footer { grid-template-columns: 1fr 1fr; }
   .motion .cover h1 { font-size: 3.3rem; }
+  .motion .spin .holder { top: 58%; }
+  .motion :is(.cover, #turn, .spin) .sentence { top: 6.5rem; translate: none; width: calc(100% - var(--gut) * 2); font-size: 2.4rem; }
   .motion .cover .blurb { left: var(--gut); max-width: none; bottom: calc(var(--gut) + 3.7rem); text-align: left; }
   .motion .cover .stage:not(:has(.sponsor)) .blurb { bottom: var(--gut); }
   .cover .blue .blurb, .cover .red .blurb, .cover .sun .blurb { color: var(--ink); }
