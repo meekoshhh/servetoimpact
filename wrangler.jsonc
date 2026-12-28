@@ -2,7 +2,9 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "servetoimpact",
   "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build:cf" },
   "assets": {
-    "directory": "./out"
+    "directory": "./out",
+    "not_found_handling": "404-page"
   }
 }
