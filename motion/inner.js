@@ -23,7 +23,7 @@ export function inner({ signal, opened }) {
   ready(orbit, opened, signal);
 }
 
-// How each sculpture moves while the big sentence runs behind it.
+// How each sculpture moves while the first screen is scrolled through.
 const moves = {
   roll: (t, el) => t.fromTo(el, { rotation: 0 }, { rotation: 620, duration: 88 }, 6).to(el, { yPercent: -16, duration: 24, ease: 'sine.inOut' }, 6),
   carry: (t, el) => t.to(el, { keyframes: { rotation: [0, -5, 4, -4, 5, -3, 0], y: [0, -26, 0, -26, 0, -26, 0] }, duration: 88, ease: 'none' }, 6),
@@ -34,27 +34,27 @@ const moves = {
   lift: (t, el) => t.fromTo(el, { scale: 1 }, { scale: 1.14, duration: 88 }, 6),
 };
 
+// The headline leaves, the sculpture steps aside (down, on a phone), and one sentence arrives whole and stays put.
 function cover(section, orbit, signal) {
-  const line = $('.sentence', section), cards = $$('.orbit .poster', section).filter((c) => c.offsetWidth);
-  gsap.set(line, { x: innerWidth });
-  const t = scrub(section);
-  t.to($$('h1, .blurb, .sponsor', section), { y: () => -innerHeight, duration: 30 }, 0)
-    .to(orbit, { lift: 1, duration: 30 }, 0)
-    .to($('.orbit', section), { autoAlpha: 0, duration: 3 }, 26)
-    .fromTo(line, { x: () => innerWidth }, { x: () => -line.offsetWidth * 0.98, duration: 88 }, 12);
+  const line = $('.sentence', section), object = $('.object', section), cards = $$('.orbit .poster', section).filter((c) => c.offsetWidth);
+  const wide = () => innerWidth > 800, t = scrub(section);
+  t.to($$('h1, .blurb, .sponsor', section), { y: () => -innerHeight, duration: 36 }, 0)
+    .to(orbit, { lift: 1, duration: 36 }, 0)
+    .to($('.orbit', section), { autoAlpha: 0, duration: 6 }, 28)
+    // by position, not transform: the sculpture is centred with CSS `translate`, which a GSAP x or y would replace
+    .to(object, { left: () => (wide() ? '74%' : `${object.offsetLeft}px`), marginTop: () => (wide() ? 0 : innerHeight * 0.1), marginBottom: () => (wide() ? 0 : -innerHeight * 0.14), duration: 40, ease: 'power2.inOut' }, 10)
+    .fromTo(line, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 22, ease: 'power2.out' }, 22);
   moves[section.dataset.move](t, $('.thing', section));
   t.set({}, {}, 100);
   onFrame(signal, (time) => { if (t.scrollTrigger.progress < 0.36) drawOrbit(cards, time, orbit); });
 }
 
-// The four-sided box, with a sentence running behind it.
+// The four-sided box. The sentence beside it stays still (CSS places both).
 function spin(section) {
-  const box = $('.box', section), line = $('.sentence', section), facts = $$('.fact', section).map((f) => $$('span > span, b > span', f));
+  const box = $('.box', section), facts = $$('.fact', section).map((f) => $$('span > span, b > span', f));
   gsap.set(facts.flat(), { yPercent: 115 });
-  gsap.set(line, { x: innerWidth });
   gsap.from($('.holder', section), { y: () => innerHeight * 0.7, ease: 'none', scrollTrigger: { trigger: section, start: 'top 90%', end: 'top top', scrub: true } });
   const t = scrub(section);
-  t.fromTo(line, { x: () => innerWidth }, { x: () => -line.offsetWidth * 0.75, duration: 96 }, 0);
   t.fromTo($$('.face:not(.sun)', section), { visibility: 'hidden' }, { visibility: 'visible', duration: 0.1 }, 15);
   facts.forEach((f, i) => t.to(f, { yPercent: 0, duration: 4, stagger: 1, ease: 'power2.out' }, 1 + i * 26));
   [16, 42, 68].forEach((at, i) => t.to(box, { rotationY: -90 * (i + 1), duration: 13, ease: 'power1.inOut' }, at));

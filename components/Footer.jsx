@@ -1,7 +1,7 @@
 import Link from './Link';
 import Picture from './Picture';
 
-export default function Footer({ updated }) {
+export default function Footer() {
   return (
     <footer>
       <div className="ask">
@@ -27,7 +27,7 @@ export default function Footer({ updated }) {
         <li><a href="https://www.instagram.com/servetoimpact/">Instagram</a></li>
         <li><a href="https://www.facebook.com/servetoimpact">Facebook</a></li>
       </ul></div>
-      <p className="small">Serve to Impact, Inc. is a registered 501(c)(3) nonprofit. Tax ID 83-2690705.<br />The photos show our own projects. The wooden sculpture, ribbons, flags, desks and object pictures are artwork made with AI.{updated && <><br />Page updated <time dateTime={updated}>{new Date(updated).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</time>.</>}</p>
+      <p className="small">Serve to Impact, Inc. is a registered 501(c)(3) nonprofit. Tax ID 83-2690705.</p>
       <div className="flag"><Picture src="flag" alt="The blue and red flag of Haiti" /></div>
     </footer>
   );
