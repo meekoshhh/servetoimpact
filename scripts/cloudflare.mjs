@@ -15,6 +15,9 @@ for (const file of readdirSync('public', { recursive: true }).filter((f) => /^(i
   }
 }
 
+// worker.js counts a preview link's 48 hours from this.
+writeFileSync('out/built-at.txt', new Date().toISOString());
+
 const redirects = await config.redirects();
 writeFileSync('out/_redirects', redirects.map((r) => `${r.source} ${r.destination} ${r.permanent ? 308 : 307}\n`).join(''));
 
